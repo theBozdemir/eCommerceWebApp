@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Practise Shop — demo store for testing</title>
+    <link rel="stylesheet" href="/css/style.css" />
+  </head>
+  <body data-testid="app-root">
+    <header class="app-header" data-testid="header">
+      <a href="#/" class="brand" data-testid="nav-home">Practise Shop</a>
+      <nav class="nav">
+        <button type="button" data-testid="nav-catalog">All</button>
+        <button type="button" data-testid="nav-mobiles">Mobiles</button>
+        <button type="button" data-testid="nav-tvs">TVs</button>
+        <button type="button" data-testid="nav-vacuums">Vacuums</button>
+        <button type="button" data-testid="nav-cart">Cart <span id="cart-badge" data-testid="cart-count">0</span></button>
+        <button type="button" data-testid="nav-orders" class="hidden" id="nav-orders-btn">Orders</button>
+        <span id="user-label" data-testid="user-label" class="hidden"></span>
+        <button type="button" id="btn-login" data-testid="nav-login">Log in</button>
+        <button type="button" id="btn-logout" data-testid="nav-logout" class="hidden">Log out</button>
+      </nav>
+    </header>
+
+    <main>
+      <section id="view-home" data-testid="view-home">
+        <div class="hero">
+          <h1 data-testid="hero-title">Demo e-commerce for automation practice</h1>
+          <p>
+            Category pages: <code>#/category/mobiles</code>, <code>#/category/tvs</code>,
+            <code>#/category/vacuums</code>.
+          </p>
+          <div id="category-pills" class="category-pills" data-testid="category-pills">
+            <a href="#/" data-testid="pill-all">All products</a>
+            <a href="#/category/mobiles" data-testid="pill-mobiles">Mobiles</a>
+            <a href="#/category/tvs" data-testid="pill-tvs">TVs</a>
+            <a href="#/category/vacuums" data-testid="pill-vacuums">Vacuums</a>
+          </div>
+        </div>
+        <h2 id="catalog-title" data-testid="catalog-title">All products</h2>
+        <div id="product-grid" class="product-grid" data-testid="product-grid"></div>
+      </section>
+
+      <section id="view-login" class="hidden" data-testid="view-login">
+        <div class="form-panel">
+          <h2 data-testid="login-heading">Log in</h2>
+          <div id="login-flash" class="flash hidden" role="alert" data-testid="login-flash"></div>
+          <form id="form-login" data-testid="form-login">
+            <label for="login-email">Email</label>
+            <input id="login-email" name="email" type="email" autocomplete="username" data-testid="input-login-email" />
+            <label for="login-password">Password</label>
+            <input
+              id="login-password"
+              name="password"
+              type="password"
+              autocomplete="current-password"
+              data-testid="input-login-password"
+            />
+            <button type="submit" class="btn btn-primary" data-testid="submit-login">Log in</button>
+          </form>
+          <p>
+            Demo account: <span data-testid="demo-credentials">demo@test.local / TestPass123!</span>
+          </p>
+          <p><a href="#/register" data-testid="link-register">Create an account</a></p>
+        </div>
+      </section>
+
+      <section id="view-register" class="hidden" data-testid="view-register">
+        <div class="form-panel">
+          <h2>Register</h2>
+          <div id="register-flash" class="flash hidden" role="alert" data-testid="register-flash"></div>
+          <form id="form-register" data-testid="form-register">
+            <label for="reg-email">Email</label>
+            <input id="reg-email" name="email" type="email" data-testid="input-register-email" />
+            <label for="reg-name">Display name</label>
+            <input id="reg-name" name="displayName" type="text" data-testid="input-register-name" />
+            <label for="reg-password">Password (8+ chars)</label>
+            <input id="reg-password" name="password" type="password" data-testid="input-register-password" />
+            <button type="submit" class="btn btn-primary" data-testid="submit-register">Register</button>
+          </form>
+          <p><a href="#/login" data-testid="link-login">Back to login</a></p>
+        </div>
+      </section>
+
+      <section id="view-cart" class="hidden" data-testid="view-cart">
+        <h2 data-testid="cart-heading">Cart</h2>
+        <p id="cart-auth-hint" data-testid="cart-auth-hint" class="hidden">Log in to manage your cart.</p>
+        <div id="cart-empty" data-testid="cart-empty">Your cart is empty.</div>
+        <div id="cart-table-wrap" class="hidden" data-testid="cart-table-wrap">
+          <table class="cart-table" data-testid="cart-table">
+            <thead>
+              <tr>
+                <th>SKU</th>
+                <th>Product</th>
+                <th>Price</th>
+                <th>Qty</th>
+                <th></th>
+              </tr>
+            </thead>
+            <tbody id="cart-tbody" data-testid="cart-tbody"></tbody>
+          </table>
+          <p>
+            Subtotal: <strong id="cart-subtotal" data-testid="cart-subtotal">$0.00</strong>
+          </p>
+          <button type="button" id="btn-checkout" class="btn btn-primary" data-testid="btn-checkout">Checkout</button>
+        </div>
+        <div id="checkout-result" class="flash success hidden" data-testid="checkout-result"></div>
+      </section>
+
+      <section id="view-orders" class="hidden" data-testid="view-orders">
+        <h2 data-testid="orders-heading">Your orders</h2>
+        <ul id="order-list" class="order-list" data-testid="order-list"></ul>
+      </section>
+    </main>
+
+    <footer data-testid="footer">
+      <p>API: <code>/api/products</code>, <code>/api/auth/*</code>, <code>/api/cart</code>, <code>/api/orders</code></p>
+    </footer>
+
+    <script type="module" src="/js/app.js?v=2"></script>
+  </body>
+</html>
